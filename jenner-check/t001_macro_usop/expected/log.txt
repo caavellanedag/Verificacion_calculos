@@ -1,0 +1,169 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          /*USO PREDOMINANTE*/
+5          %MACRO USOP(VISTA_ANO, PREDIO_ANO,PREDIO_USO_ANO,CODIGO_USOP_ANO);/*VISTA_ANO=BASE CON VISTA CALIFICACION DEL AÑO CORRESPONDIETE,
+6
+7          /* EXTRACCIÓN DEL USO DE LA BASE VISTA_CALIFICACIÓN */
+8          PROC SQL;
+9          	CREATE TABLE USOS_VISTA AS
+10          	SELECT CODIGO_BARRIO, CODIGO_MANZANA, CODIGO_PREDIO,
+11         		  CODIGO_CONSTRUCCION, CODIGO_RESTO,
+12         		  UNIDAD_CALIFICADA, CODIGO_USO, AREA_USO, CLASE_CONSTRUCCION, PUNTAJE
+13              FROM &VISTA_ANO;
+14         QUIT;
+15
+16         /* SE CREA UNA BASE CON LA SUMA DE AREA DE USO POR PREDIO-USO */
+17         PROC SQL;
+18         	CREATE TABLE PREDIOUSO AS SELECT *, ROUND(SUM(AREA_USO),0.01) AS SUM_USO
+19         	FROM USOS_VISTA
+20         	GROUP BY CODIGO_BARRIO, CODIGO_MANZANA, CODIGO_PREDIO,
+21         		    CODIGO_CONSTRUCCION, CODIGO_RESTO, CODIGO_USO;
+22         QUIT;
+23
+24         /* SE CREA TABLA CON LA MODA DEL USO A NIVEL DE PREDIOS
+25
+26           (en caso de empates se selecciona  en orden
+27            CODIGO_BARRIO CODIGO_MANZANA CODIGO_PREDIO CODIGO_CONSTRUCCION CODIGO_RESTO
+28            SUM_USO, UNIDAD_CALIFICADA, DESCENDING CLASE_CONSTRUCCION,  DESCENDING PUNTAJE, CODIGO_USO)
+29         */
+30         PROC SQL;
+31              CREATE TABLE PREDIOSU AS
+32              SELECT DISTINCT CODIGO_BARRIO, CODIGO_MANZANA, CODIGO_PREDIO,
+33         				 CODIGO_CONSTRUCCION, CODIGO_RESTO, CODIGO_USO, SUM_USO, UNIDAD_CALIFICADA, CLASE_CONSTRUCCION, PUNTAJE,
+34         				 MAX(SUM_USO) AS MAX_PRED_USO
+35              FROM PREDIOUSO
+36              GROUP BY CODIGO_BARRIO, CODIGO_MANZANA, CODIGO_PREDIO,
+37         		    CODIGO_CONSTRUCCION, CODIGO_RESTO
+38              HAVING SUM_USO = MAX_PRED_USO;
+39         QUIT;
+40
+41
+42         PROC SORT DATA = PREDIOSU OUT = PREDIOSU1;
+43         by CODIGO_BARRIO CODIGO_MANZANA CODIGO_PREDIO CODIGO_CONSTRUCCION CODIGO_RESTO
+44            SUM_USO UNIDAD_CALIFICADA DESCENDING CLASE_CONSTRUCCION  DESCENDING PUNTAJE CODIGO_USO;RUN;
+45
+46
+47         /*******************************************************/
+48
+49
+50         /*SE ELIMINAN DUPLICADOS POR PREDIO*/
+51         PROC SORT DATA = PREDIOSU1 OUT = PREDIOS_UP NODUPKEY dupout=PREDIOSDUPLI1;
+52              BY CODIGO_BARRIO CODIGO_MANZANA CODIGO_PREDIO CODIGO_CONSTRUCCION CODIGO_RESTO;
+53         RUN;
+54
+55         /* PEGADO DEL USO PREDOMINANTE A LA BASE DE PREDIOS */
+56         PROC SQL;
+57         	CREATE TABLE &PREDIO_USO_ANO AS
+58         	SELECT A.*, B.CODIGO_USO AS &CODIGO_USOP_ANO
+59         	FROM &PREDIO_ANO AS A LEFT JOIN PREDIOS_UP AS B
+60         	ON A.CODIGO_BARRIO=B.CODIGO_BARRIO AND A.CODIGO_MANZANA=B.CODIGO_MANZANA AND
+61         	   A.CODIGO_PREDIO=B.CODIGO_PREDIO AND A.CODIGO_CONSTRUCCION = B.CODIGO_CONSTRUCCION AND
+62         	   A.CODIGO_RESTO=B.CODIGO_RESTO;
+63         QUIT;
+64
+65         PROC SQL; DROP TABLE USOS_VISTA; QUIT;
+66         PROC SQL; DROP TABLE PREDIOUSO; QUIT;
+67         PROC SQL; DROP TABLE PrediosU; QUIT;
+68         /*PROC SQL; DROP TABLE Predios_UP; QUIT;*/
+69
+70         %MEND USOP;
+71
+72         /* datos de ejemplo: vista de calificacion y base de predios */
+73         DATA VISTA_2022;
+74         INPUT CODIGO_BARRIO $ CODIGO_MANZANA $ CODIGO_PREDIO $ CODIGO_CONSTRUCCION $ CODIGO_RESTO $ UNIDAD_CALIFICADA $ CODIGO_USO $ AREA_USO CLASE_CONSTRUCCION PUNTAJE;
+75         DATALINES;
+83         ;
+84         RUN;
+
+NOTE: The data set WORK.VISTA_2022 has 7 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85
+86         DATA PREDIOS_2022;
+87         INPUT CODIGO_BARRIO $ CODIGO_MANZANA $ CODIGO_PREDIO $ CODIGO_CONSTRUCCION $ CODIGO_RESTO $;
+88         DATALINES;
+94         ;
+95         RUN;
+
+NOTE: The data set WORK.PREDIOS_2022 has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96
+97         %USOP(VISTA_2022, PREDIOS_2022, PREDIOS_USO_2022, USO_PREDOMINANTE_2022);
+NOTE: Table WORK.USOS_VISTA created, with 7 rows and 10 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.PREDIOUSO created, with 7 rows and 11 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.PREDIOSU created, with 6 rows and 11 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: There were 6 observations read from the data set WORK.PREDIOSU.
+NOTE: The data set WORK.PREDIOSU1 has 6 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 6 observations read from the data set WORK.PREDIOSU1.
+NOTE: 2 duplicate observations were output to DUPOUT dataset.
+NOTE: 2 observations with duplicate key values were deleted.
+NOTE: The data set WORK.PREDIOS_UP has 4 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.PREDIOS_USO_2022 created, with 5 rows and 6 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Table WORK.USOS_VISTA has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.PREDIOUSO has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.PREDIOSU has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98
+99         PROC PRINT DATA=PREDIOS_USO_2022; RUN;
+
+NOTE: There were 5 observations read from the data set WORK.PREDIOS_USO_2022.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_tablas_nph_rangos",
+  "source_file": "src/210630_VERIFICACION_CALCULOS_VIG2022.sas",
+  "source_blob_sha": "b7ac586ed9e503e56d01cf9017bf7ee78f2c4b6e",
+  "source_commit": "71e7ed1caa177ed014726f520cc5ce0c83d395dc",
+  "notes": "NPH table-value range assignment + join (lines 1644-1688); inputs replaced by small mock tables"
+}

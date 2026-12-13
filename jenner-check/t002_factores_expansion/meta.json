@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_factores_expansion",
+  "source_file": "src/211006_PROGRAMA_RECALCULO_FACTORES_EXPANSION_MARCO_2022.sas",
+  "source_blob_sha": "a1499986d58c1a7113f00701462382ea73ef97e1",
+  "source_commit": "71e7ed1caa177ed014726f520cc5ce0c83d395dc",
+  "notes": "expansion-factor recalculation from the second program; Excel imports and COMUN tables replaced by inline mock data, analysis steps unchanged"
+}

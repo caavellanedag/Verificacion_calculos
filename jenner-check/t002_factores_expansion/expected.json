@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-13T08:29:54.914980Z",
+  "_captured_run_id": "r_c8513754ff1449839285cd81947bc6d8",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set COMUN.MARCO_FINAL_2022_2 has 12 observations and 7 variables.",
+    "NOTE: The data set WORK.PM has 5 observations and 1 variables.",
+    "NOTE: The data set COMUN.OFERTA_PH_2022 has 3 observations and 1 variables.",
+    "NOTE: The data set WORK.PM_ESTRATO_INCORRECTO has 1 observations and 1 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,12 @@
+                                                   The Jenner System               08:28 Sunday, December 13, 2026     1
+
+                                                                                           USO_
+                           CODIGO_    CODIGO_    CODIGO_      CODIGO_       CODIGO_    PREDOMINANTE_
+                    Obs    BARRIO     MANZANA    PREDIO     CONSTRUCCION     RESTO         2022
+
+                     1       001        01        0001           01           00            001
+                     2       001        01        0002           01           00            003
+                     3       001        01        0003           01           00            002
+                     4       002        02        0001           01           00            005
+                     5       002        02        0002           01           00
+
