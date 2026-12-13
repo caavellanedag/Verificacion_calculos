@@ -1,0 +1,14 @@
+                                                   The Jenner System               08:29 Sunday, December 13, 2026     1
+
+                                                    CODIGO_    AREA_                            VALOR_
+                       MODELO_                       USO_      TERRENO_        AREA_USO_      UNITARIO_
+                Obs      USO      MODELO_0          TABLAS     TABLAS          TABLAS            2022
+
+                 1      T01-2     M01_1                        0,01-48,99                       72100
+                 2      T01-2     M01_1                        49-100000000                     72500
+                 3      T03       M03                 002                      0-350            90000
+                 4      T03       M03                 002                      350,01-1000      95000
+                 5      T06       M04                 003                      500,01-750       81000
+                 6      T02-1     M02_4               004                                       66000
+                 7      T02-1     USOS_MULTIPLES      004                                       66000
+

@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-13T08:29:54.913028Z",
+  "_captured_run_id": "r_71537aed47cd4d18ac2ecc20289d2665",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.VISTA_2022 has 7 observations and 10 variables.",
+    "NOTE: The data set WORK.PREDIOS_2022 has 5 observations and 5 variables.",
+    "NOTE: Table WORK.USOS_VISTA created, with 7 rows and 10 columns.",
+    "NOTE: Table WORK.PREDIOUSO created, with 7 rows and 11 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

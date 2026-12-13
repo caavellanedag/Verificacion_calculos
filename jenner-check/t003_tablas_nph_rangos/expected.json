@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-13T08:29:54.916099Z",
+  "_captured_run_id": "r_02f1f1e2923241ee8cc6bf8be4576efa",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PRUEBA.BD_PREDIOS_MAS_USOMU_V2 has 7 observations and 10 variables.",
+    "NOTE: The data set WORK.CONSOLIDADO_TABLAS_VALORES has 6 observations and 8 variables.",
+    "NOTE: Table PRUEBA.BD_PREDIOS_MAS_USOMU_V3 created, with 7 rows and 14 columns.",
+    "NOTE: Table PRUEBA.PREDIOS_VALORES_TABLAS_NPH created, with 7 rows and 15 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
